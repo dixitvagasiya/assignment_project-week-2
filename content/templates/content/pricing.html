@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Pricing | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container py-5 text-center">
+    <h1>Pricing</h1>
+    <p class="lead">Our price list is being prepared.</p>
+    <p>The price depends on the subject, the level of detail and the deadline.</p>
+    <a class="btn btn-primary" href="{% url 'content:contact' %}">Ask for a Price</a>
+</section>
+{% endblock %}

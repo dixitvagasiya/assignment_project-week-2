@@ -1,0 +1,29 @@
+<footer class="site-footer pt-5 pb-3">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <h2 class="h5">{{ SITE_NAME }}</h2>
+                <p>An educational support platform that helps students understand their coursework.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="h6">Quick Links</h2>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'content:services' %}">Services</a></li>
+                    <li><a href="{% url 'content:pricing' %}">Pricing</a></li>
+                    <li><a href="{% url 'orders:submit' %}">Submit Order</a></li>
+                    <li><a href="{% url 'accounts:register' %}">Register</a></li>
+                    <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h2 class="h6">Contact</h2>
+                <ul class="list-unstyled">
+                    <li><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></li>
+                    <li>{{ CONTACT_PHONE }}</li>
+                    <li><a href="{% url 'content:contact' %}">Contact page</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="text-center small border-top pt-3 mb-0">&copy; {% now "Y" %} {{ SITE_NAME }}</p>
+    </div>
+</footer>

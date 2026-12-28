@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Services | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <h1 class="text-center mb-4">Services</h1>
+    <div class="row g-4">
+        {% for service in services %}
+        <div class="col-md-6">
+            <div class="card h-100 p-4">
+                <h2 class="h5">{{ service.title }}</h2>
+                <p class="mb-0">{{ service.text }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

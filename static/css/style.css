@@ -1,0 +1,14 @@
+:root { --brand: #1f2a5c; --soft: #eef1ff; }
+.topbar { background: #141c40; color: #fff; }
+.topbar a, .site-footer a { color: inherit; text-decoration: none; }
+.topbar a:hover, .site-footer a:hover { text-decoration: underline; }
+.site-navbar { background: var(--brand); }
+.hero, .section-soft { background: var(--soft); }
+.cta, .site-footer { background: var(--brand); color: #fff; }
+.step-number {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff; font-weight: 700;
+}
+.faq summary { cursor: pointer; }
+.site-footer a { overflow-wrap: anywhere; }

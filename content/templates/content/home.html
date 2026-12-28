@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="hero py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="display-5 fw-bold">Understand your assignments with confidence</h1>
+                <p class="lead">Explore academic support services, check pricing and share your requirements online.</p>
+                <a class="btn btn-primary btn-lg me-2 mb-2" href="{% url 'accounts:register' %}">Get Started</a>
+                <a class="btn btn-outline-primary btn-lg mb-2" href="{% url 'content:services' %}">View Services</a>
+            </div>
+            <div class="col-lg-6">
+                <img class="img-fluid" src="{% static 'images/banner.svg' %}" alt="Illustration of an open book and a laptop">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 text-center">
+    <h2>About Us</h2>
+    <p class="col-lg-8 mx-auto">{{ SITE_NAME }} is an educational support platform that gives students an easy way to find academic help, send their requirements and track each request.</p>
+</section>
+
+<section class="section-soft py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Our Services</h2>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">{{ service.title }}</h3>
+                    <p class="mb-0">{{ service.text }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="text-center mt-4 mb-0"><a class="btn btn-primary" href="{% url 'content:services' %}">All Services</a></p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="text-center mb-4">Why Choose Us</h2>
+    <div class="row g-4 text-center">
+        {% for benefit in benefits %}
+        <div class="col-sm-6 col-lg-3">
+            <h3 class="h5">{{ benefit.title }}</h3>
+            <p>{{ benefit.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-soft py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">How It Works</h2>
+        <div class="row g-4 text-center">
+            {% for step in steps %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-number mx-auto mb-2">{{ forloop.counter }}</div>
+                <h3 class="h5">{{ step.title }}</h3>
+                <p>{{ step.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta text-center py-5">
+    <div class="container">
+        <h2>Check our pricing</h2>
+        <p>Know the cost before you submit your request.</p>
+        <a class="btn btn-warning me-2 mb-2" href="{% url 'content:pricing' %}">View Pricing</a>
+        <a class="btn btn-outline-light mb-2" href="{% url 'orders:submit' %}">Submit Order</a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="col-lg-8 mx-auto">
+        {% for faq in faqs %}
+        <details class="faq border rounded p-3 mb-2">
+            <summary class="fw-semibold">{{ faq.question }}</summary>
+            <p class="mt-2 mb-0">{{ faq.answer }}</p>
+        </details>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-soft text-center py-5">
+    <div class="container">
+        <h2>Still have a question?</h2>
+        <p>We are happy to help.</p>
+        <a class="btn btn-primary" href="{% url 'content:contact' %}">Contact Us</a>
+    </div>
+</section>
+{% endblock %}
